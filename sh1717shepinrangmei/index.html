@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sh1717射频_sh1717射频模块_射频测试应用</title>
+  <meta name="description" content="sh1717射频专注于射频前端方案、sh1717射频模块选型与射频测试应用支持，提供技术资料、开发建议与现场调试服务。">
+  <meta name="keywords" content="sh1717射频,sh1717射频模块,射频前端,射频测试,射频方案">
+  <meta name="theme-color" content="#0f4c81">
+  <meta property="og:title" content="sh1717射频_射频模块与测试应用品牌">
+  <meta property="og:description" content="sh1717射频提供射频前端、模块选型与测试应用支持，助力通信、工业与物联网设备稳定运行。">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://www.sh1717rf.example/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "sh1717射频",
+    "url": "https://www.sh1717rf.example/",
+    "description": "sh1717射频专注射频前端方案、模块选型、测试应用与技术支持。",
+    "foundingDate": "2012",
+    "areaServed": "中国",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+86-400-1717-717",
+      "contactType": "customer service",
+      "availableLanguage": "zh-CN"
+    }
+  }
+  </script>
+  <style>
+    :root{
+      --brand:#0f4c81;
+      --brand-dark:#0a355c;
+      --brand-light:#e8f2fa;
+      --accent:#17a2b8;
+      --accent-dark:#0e7c8f;
+      --neutral-900:#10202e;
+      --neutral-700:#3c4c5a;
+      --neutral-500:#66798a;
+      --neutral-300:#c9d4de;
+      --neutral-100:#f3f7fa;
+      --white:#ffffff;
+      --radius:14px;
+      --shadow:0 14px 34px rgba(16,32,46,.10);
+      --max:1160px;
+      --fs-base:clamp(15px,1.05vw,17px);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+      font-size:var(--fs-base);
+      line-height:1.75;
+      color:var(--neutral-700);
+      background:var(--white);
+      -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%;height:auto;display:block}
+    a{color:var(--brand);text-decoration:none}
+    a:hover{text-decoration:underline}
+    :focus-visible{outline:3px solid #f0a500;outline-offset:3px}
+    .wrap{width:min(100% - 2rem,var(--max));margin-inline:auto}
+    h1,h2,h3{color:var(--neutral-900);line-height:1.3;margin:0 0 .7em}
+    h1{font-size:clamp(1.7rem,4.3vw,3rem);letter-spacing:.01em}
+    h2{font-size:clamp(1.4rem,2.6vw,2rem)}
+    h3{font-size:1.12rem}
+    p{margin:0 0 1em}
+    .muted{color:var(--neutral-500)}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+    /* 顶部进度条 */
+    .progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));z-index:999;transition:width .12s linear}
+
+    /* 头部 */
+    header.site{
+      position:sticky;top:0;z-index:100;
+      background:rgba(255,255,255,.94);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--neutral-300);
+    }
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px}
+    .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.2rem;color:var(--brand);letter-spacing:.02em}
+    .logo:hover{text-decoration:none}
+    .logo-mark{
+      width:38px;height:38px;border-radius:10px;flex:none;
+      background:linear-gradient(135deg,var(--brand),var(--accent));
+      display:grid;place-items:center;color:#fff;font-size:.78rem;font-weight:700;
+      box-shadow:0 6px 16px rgba(15,76,129,.28);
+    }
+    nav ul{list-style:none;display:flex;gap:.2rem;margin:0;padding:0}
+    nav a{
+      display:block;padding:.55rem .8rem;border-radius:9px;color:var(--neutral-700);
+      font-weight:600;font-size:.94rem;
+    }
+    nav a:hover,nav a:focus-visible{background:var(--brand-light);color:var(--brand-dark);text-decoration:none}
+    .nav-toggle{
+      display:none;border:1px solid var(--neutral-300);background:var(--white);
+      border-radius:10px;width:44px;height:44px;cursor:pointer;position:relative;
+    }
+    .nav-toggle span,.nav-toggle::before,.nav-toggle::after{
+      content:"";position:absolute;left:12px;right:12px;height:2px;background:var(--neutral-900);transition:.25s;border-radius:2px;
+    }
+    .nav-toggle::before{top:14px}
+    .nav-toggle span{top:21px}
+    .nav-toggle::after{top:28px}
+    .nav-toggle[aria-expanded="true"]::before{transform:translateY(7px) rotate(45deg)}
+    .nav-toggle[aria-expanded="true"] span{opacity:0}
+    .nav-toggle[aria-expanded="true"]::after{transform:translateY(-7px) rotate(-45deg)}
+
+    /* 按钮 */
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+      padding:.72rem 1.25rem;border-radius:10px;font-weight:700;font-size:.95rem;
+      border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+      text-decoration:none;
+    }
+    .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(15,76,129,.24)}
+    .btn-primary:hover{background:var(--brand-dark);transform:translateY(-1px);text-decoration:none}
+    .btn-ghost{background:var(--white);color:var(--brand);border-color:var(--brand)}
+    .btn-ghost:hover{background:var(--brand-light);text-decoration:none}
+    .btn-sm{padding:.5rem .9rem;font-size:.86rem}
+
+    /* Hero */
+    .hero{
+      position:relative;overflow:hidden;
+      background:
+        radial-gradient(1100px 480px at 85% -10%,rgba(23,162,184,.20),transparent 62%),
+        linear-gradient(160deg,#f7fbfe 0%,#e9f2f9 58%,#dfeaf4 100%);
+      padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2rem,5vw,3.4rem);
+    }
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:.5rem;background:var(--white);
+      border:1px solid var(--neutral-300);border-radius:999px;padding:.32rem .85rem;
+      font-size:.8rem;font-weight:700;color:var(--brand-dark);margin-bottom:1rem;letter-spacing:.04em;
+    }
+    .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;box-shadow:0 0 0 4px rgba(23,162,184,.18)}
+    .hero p.lead{font-size:clamp(1rem,1.5vw,1.12rem);max-width:56ch}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+    .hero-figure{
+      border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+      border:1px solid rgba(15,76,129,.12);background:var(--white);
+      transform:translateZ(0);
+    }
+    .hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+    .hero-caption{
+      display:flex;justify-content:space-between;align-items:center;gap:1rem;
+      padding:.8rem 1rem;font-size:.84rem;color:var(--neutral-500);border-top:1px solid var(--neutral-100);
+    }
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(15,76,129,.15)}
+    .stat strong{display:block;font-size:1.5rem;color:var(--brand-dark);line-height:1.2}
+    .stat span{font-size:.83rem;color:var(--neutral-500)}
+
+    /* 通用 section */
+    section{padding:clamp(2.6rem,6vw,4.4rem) 0}
+    section.alt{background:var(--neutral-100)}
+    .section-head{max-width:760px;margin-bottom:clamp(1.6rem,3vw,2.4rem)}
+    .section-head p{color:var(--neutral-500);margin-bottom:0}
+    .tag{
+      display:inline-block;font-size:.76rem;font-weight:700;color:var(--accent-dark);
+      background:rgba(23,162,184,.12);border-radius:999px;padding:.22rem .7rem;margin-bottom:.7rem;letter-spacing:.05em;
+    }
+
+    /* 优势卡片 */
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+    .card{
+      background:var(--white);border:1px solid var(--neutral-300);border-radius:var(--radius);
+      padding:1.35rem;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+    }
+    .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(15,76,129,.35)}
+    .card .icon{
+      width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+      background:var(--brand-light);color:var(--brand);font-weight:800;margin-bottom:.9rem;
+    }
+    .card h3{margin-bottom:.5rem}
+    .card p{font-size:.93rem;color:var(--neutral-500);margin:0}
+
+    /* 产品筛选 */
+    .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+    .chip{
+      border:1px solid var(--neutral-300);background:var(--white);color:var(--neutral-700);
+      border-radius:999px;padding:.45rem 1rem;font-size:.88rem;font-weight:600;cursor:pointer;transition:.18s;
+    }
+    .chip:hover{border-color:var(--brand);color:var(--brand)}
+    .chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+    .search-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem}
+    .search-row input{
+      flex:1 1 260px;min-width:0;padding:.7rem .95rem;border-radius:10px;
+      border:1px solid var(--neutral-300);font-size:.95rem;font-family:inherit;color:var(--neutral-900);
+      background:var(--white);
+    }
+    .search-row input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(15,76,129,.15)}
+    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+    .product{
+      background:var(--white);border:1px solid var(--neutral-300);border-radius:var(--radius);
+      overflow:hidden;display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease;
+    }
+    .product:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .product img{aspect-ratio:16/10;object-fit:cover;width:100%;background:var(--brand-light)}
+    .product-body{padding:1rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+    .product-body h3{font-size:1.02rem;margin:0}
+    .product-body p{font-size:.88rem;color:var(--neutral-500);margin:0;flex:1}
+    .product-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.5rem}
+    .price{font-weight:800;color:var(--brand-dark);font-size:.95rem}
+    .product-actions{display:flex;gap:.4rem;align-items:center}
+    .icon-btn{
+      border:1px solid var(--neutral-300);background:var(--white);border-radius:9px;
+      padding:.4rem .6rem;font-size:.82rem;cursor:pointer;color:var(--neutral-700);
+      display:inline-flex;align-items:center;gap:.3rem;transition:.18s;font-family:inherit;
+    }
+    .icon-btn:hover{border-color:var(--brand);color:var(--brand)}
+    .like-btn.active{background:#fdecef;border-color:#e0405e;color:#c9203e}
+    .fav-btn.active{background:#fff5e0;border-color:#d99a1a;color:#a26d00}
+    .empty{grid-column:1/-1;text-align:center;padding:2rem;color:var(--neutral-500);border:1px dashed var(--neutral-300);border-radius:var(--radius)}
+
+    /* 应用方案 */
+    .solutions{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+    .solution{background:var(--white);border-radius:var(--radius);overflow:hidden;border:1px solid var(--neutral-300);transition:transform .2s,box-shadow .2s}
+    .solution:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .solution img{aspect-ratio:16/9;object-fit:cover}
+    .solution-body{padding:1.1rem 1.2rem 1.3rem}
+    .solution-body h3{margin-bottom:.45rem}
+    .solution-body p{font-size:.9rem;color:var(--neutral-500);margin:0}
+
+    /* 资讯 */
+    .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+    .news{background:var(--white);border:1px solid var(--neutral-300);border-radius:var(--radius);padding:1.2rem}
+    .news time{font-size:.78rem;color:var(--accent-dark);font-weight:700;letter-spacing:.03em}
+    .news h3{font-size:1.02rem;margin:.45rem 0 .4rem}
+    .news p{font-size:.9rem;color:var(--neutral-500);margin:0}
+
+    /* FAQ */
+    .faq-list{display:grid;gap:.7rem;max-width:900px}
+    details.faq{
+      background:var(--white);border:1px solid var(--neutral-300);border-radius:12px;
+      padding:.25rem 1.1rem;transition:border-color .2s,box-shadow .2s;
+    }
+    details.faq[open]{border-color:rgba(15,76,129,.4);box-shadow:0 8px 22px rgba(16,32,46,.06)}
+    details.faq summary{
+      cursor:pointer;list-style:none;font-weight:700;color:var(--neutral-900);
+      padding:.85rem 2rem .85rem 0;position:relative;font-size:.98rem;
+    }
+    details.faq summary::-webkit-details-marker{display:none}
+    details.faq summary::after{
+      content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);
+      font-size:1.25rem;color:var(--brand);font-weight:700;transition:transform .2s;
+    }
+    details.faq[open] summary::after{content:"–"}
+    details.faq .faq-body{padding:0 0 1rem;font-size:.93rem;color:var(--neutral-500)}
+
+    /* CTA */
+    .cta{
+      background:linear-gradient(135deg,var(--brand-dark),var(--brand) 58%,var(--accent-dark));
+      color:#fff;border-radius:18px;padding:clamp(1.8rem,4.5vw,3rem);
+      display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+      box-shadow:0 20px 50px rgba(10,53,92,.28);
+    }
+    .cta h2{color:#fff;margin-bottom:.5rem}
+    .cta p{color:rgba(255,255,255,.86);margin-bottom:1.1rem;max-width:52ch}
+    .cta .btn-primary{background:#fff;color:var(--brand-dark);box-shadow:0 8px 22px rgba(0,0,0,.18)}
+    .cta .btn-primary:hover{background:#eef6fc}
+    .cta .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+    .cta .btn-ghost:hover{background:rgba(255,255,255,.12)}
+    .cta-panel{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.24);border-radius:14px;padding:1.1rem 1.2rem}
+    .cta-panel ul{margin:0;padding-left:1.1rem;font-size:.9rem;color:rgba(255,255,255,.9)}
+    .cta-panel li{margin-bottom:.35rem}
+
+    /* 页脚 */
+    footer.site{background:var(--neutral-900);color:#c7d5e2;padding:3rem 0 1.4rem;margin-top:env(safe-area-inset-bottom)}
+    footer.site a{color:#bcd8f0}
+    .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:1.6rem}
+    footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+    footer p{font-size:.88rem;color:#9fb3c6}
+    footer ul{list-style:none;margin:0;padding:0;font-size:.88rem}
+    footer li{margin-bottom:.4rem}
+    .footer-bottom{
+      border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;
+      display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.8rem;color:#8ea2b5;
+    }
+
+    /* Toast & modal */
+    .toast{
+      position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+      background:var(--neutral-900);color:#fff;padding:.7rem 1.1rem;border-radius:10px;
+      font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:300;
+      box-shadow:0 12px 30px rgba(0,0,0,.25);max-width:90vw;
+    }
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .modal{
+      position:fixed;inset:0;display:none;place-items:center;padding:1rem;z-index:400;
+      background:rgba(16,32,46,.55);backdrop-filter:blur(3px);
+    }
+    .modal.open{display:grid}
+    .modal-panel{
+      background:var(--white);border-radius:16px;padding:1.6rem;max-width:460px;width:100%;
+      box-shadow:0 24px 60px rgba(0,0,0,.28);position:relative;max-height:88vh;overflow:auto;
+    }
+    .modal-panel h3{margin-bottom:.5rem}
+    .modal-close{
+      position:absolute;top:.75rem;right:.75rem;border:none;background:var(--neutral-100);
+      border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1.05rem;color:var(--neutral-700);
+    }
+    .modal-close:hover{background:var(--neutral-300)}
+    .form-field{display:grid;gap:.3rem;margin-bottom:.8rem}
+    .form-field label{font-size:.84rem;font-weight:700;color:var(--neutral-700)}
+    .form-field input,.form-field textarea,.form-field select{
+      width:100%;padding:.65rem .8rem;border-radius:9px;border:1px solid var(--neutral-300);
+      font-family:inherit;font-size:.92rem;color:var(--neutral-900);background:var(--white);
+    }
+    .form-field textarea{min-height:88px;resize:vertical}
+
+    /* 回到顶部 */
+    #backTop{
+      position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;
+      border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+      box-shadow:0 10px 24px rgba(15,76,129,.35);opacity:0;visibility:hidden;transition:.25s;z-index:200;
+    }
+    #backTop.show{opacity:1;visibility:visible}
+    #backTop:hover{background:var(--brand-dark)}
+
+    /* 响应式 */
+    @media (max-width:1024px){
+      .grid-4{grid-template-columns:repeat(2,1fr)}
+      .products,.solutions,.news-grid{grid-template-columns:repeat(2,1fr)}
+      .footer-grid{grid-template-columns:repeat(2,1fr)}
+      .hero-grid{grid-template-columns:1fr}
+      .cta{grid-template-columns:1fr}
+    }
+    @media (max-width:768px){
+      .nav-toggle{display:block}
+      nav{position:absolute;left:0;right:0;top:100%;background:var(--white);border-bottom:1px solid var(--neutral-300);box-shadow:0 14px 30px rgba(16,32,46,.12);display:none}
+      nav.open{display:block}
+      nav ul{flex-direction:column;padding:.6rem .9rem 1rem;gap:.1rem}
+      nav a{padding:.75rem .8rem}
+      .stats{grid-template-columns:1fr;text-align:left}
+      .stat strong{display:inline;margin-right:.4rem}
+      .products,.solutions,.news-grid,.grid-4{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr}
+      section{padding:2.2rem 0}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+    }
+  </style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="site">
+    <div class="wrap topbar">
+      <a class="logo" href="#top" aria-label="sh1717射频首页">
+        <span class="logo-mark" aria-hidden="true">RF</span>
+        <span>sh1717射频</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="展开或收起导航菜单">
+        <span></span>
+      </button>
+      <nav id="siteNav" aria-label="主导航">
+        <ul>
+          <li><a href="#advantage">核心优势</a></li>
+          <li><a href="#products">射频模块</a></li>
+          <li><a href="#solutions">应用场景</a></li>
+          <li><a href="#news">行业资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">联系我们</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow"><i aria-hidden="true"></i>射频前端 · 模块选型 · 测试应用</span>
+          <h1>sh1717射频，让每一段无线链路更可测、更可靠</h1>
+          <p class="lead">sh1717射频围绕射频前端、sh1717射频模块与射频测试应用建立完整服务链路。从选型评估、样机验证到批量导入，工程师可以在同一页面找到参数摘要、应用建议与现场调试要点，减少反复试错带来的时间成本。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#products">查看射频模块</a>
+            <a class="btn btn-ghost" href="#contact">预约技术支持</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>12年</strong><span>射频方案沉淀与项目交付经验</span></div>
+            <div class="stat"><strong>340+</strong><span>通信、工业与物联网项目应用</span></div>
+            <div class="stat"><strong>48h</strong><span>技术问题初步响应与选型建议</span></div>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=70" alt="sh1717射频前端电路板与射频测试环境" loading="eager" width="1200" height="900">
+          <figcaption class="hero-caption">
+            <span>射频前端评估板与测试台架</span>
+            <span>2026 年 12 月更新</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="advantage">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="tag">为什么选择 sh1717射频</span>
+          <h2>从指标到落地，sh1717射频关注工程现场的每一个细节</h2>
+          <p>射频系统的稳定性不只取决于芯片本身，还取决于前端匹配、供电噪声、屏蔽与测试方法。sh1717射频把方案设计、模块集成和测试验证放在同一条流程里，帮助团队尽早发现链路瓶颈。</p>
+        </div>
+        <div class="grid-4">
+          <article class="card">
+            <div class="icon" aria-hidden="true">01</div>
+            <h3>射频前端匹配</h3>
+            <p>针对收发链路提供阻抗匹配与滤波建议，减少带外干扰对通信质量的影响，帮助传感器与终端在复杂电磁环境中保持稳定连接。</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">02</div>
+            <h3>模块化选型</h3>
+            <p>按频段、功率、接口与体积整理 sh1717射频模块参数，方便硬件工程师在样机阶段快速完成对比，缩短评估周期。</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">03</div>
+            <h3>测试方法支持</h3>
+            <p>提供发射功率、接收灵敏度、驻波比与频谱纯净度的测试思路，配合现场问题定位，让数据成为调试依据。</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">04</div>
+            <h3>批量导入保障</h3>
+            <p>从样机到量产，跟进一致性抽检与工艺建议，降低批次差异带来的返工风险，保障整机产品的交付节奏。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="tag">sh1717射频模块</span>
+          <h2>按场景筛选射频模块，找到适合当前项目的组合</h2>
+          <p>下方模块按应用类型整理，支持关键词过滤与标签筛选。输入频段、接口或型号关键词，可以快速缩小范围；点击收藏与点赞可记录你的关注偏好。</p>
+        </div>
+
+        <div class="search-row">
+          <label class="sr-only" for="searchInput">搜索 sh1717射频模块</label>
+          <input id="searchInput" type="search" placeholder="输入关键词，如：短距、工业、Lora、宽频" autocomplete="off">
+          <button class="btn btn-ghost btn-sm" id="clearSearch" type="button">清空筛选</button>
+        </div>
+
+        <div class="filters" role="group" aria-label="按应用类型筛选">
+          <button class="chip active" data-filter="all" type="button">全部模块</button>
+          <button class="chip" data-filter="short" type="button">短距通信</button>
+          <button class="chip" data-filter="industrial" type="button">工业现场</button>
+          <button class="chip" data-filter="iot" type="button">物联网终端</button>
+          <button class="chip" data-filter="wide" type="button">宽频测试</button>
+        </div>
+
+        <div class="products" id="productGrid">
+          <article class="product" data-cat="short" data-keywords="sh1717射频 短距 模块 低功耗 2.4g">
+            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=70" alt="sh1717射频短距通信模块评估板" loading="lazy" width="800" height="500">
+            <div class="product-body">
+              <h3>RF-S1717 短距通信模块</h3>
+              <p>面向近场数据采集与设备互联，体积紧凑，适合空间受限的终端产品，提供基础匹配与测试指引。</p>
+              <div class="product-meta">
+                <span class="price">选型参考 · 低功耗</span>
+                <div class="product-actions">
+                  <button class="icon-btn like-btn" type="button" aria-label="点赞 RF-S1717">👍 <span>18</span></button>
+                  <button class="icon-btn fav-btn" type="button" aria-label="收藏 RF-S1717">☆ 收藏</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-cat="industrial" data-keywords="sh1717射频 工业 现场 抗干扰 屏蔽">
+            <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=800&q=70" alt="sh1717射频工业现场抗干扰模块" loading="lazy" width="800" height="500">
+            <div class="product-body">
+              <h3>RF-I1717 工业现场模块</h3>
+              <p>强化屏蔽与电源滤波设计，适用于电机、变频设备附近的稳定通信，支持长周期连续运行。</p>
+              <div class="product-meta">
+                <span class="price">选型参考 · 抗干扰</span>
+                <div class="product-actions">
+                  <button class="icon-btn like-btn" type="button" aria-label="点赞 RF-I1717">👍 <span>26</span></button>
+                  <button class="icon-btn fav-btn" type="button" aria-label="收藏 RF-I1717">☆ 收藏</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-cat="iot" data-keywords="sh1717射频 物联网 终端 传感 模块">
+            <img src="https://images.unsplash.com/photo-1518770862943-bb6b8f3f1b02?auto=format&fit=crop&w=800&q=70" alt="sh1717射频物联网终端模块" loading="lazy" width="800" height="500">
+            <div class="product-body">
+              <h3>RF-T1717 物联网终端模块</h3>
+              <p>针对传感节点与远程抄表场景优化，兼顾功耗与链路预算，便于快速完成终端集成与验证。</p>
+              <div class="product-meta">
+                <span class="price">选型参考 · 低功耗</span>
+                <div class="product-actions">
+                  <button class="icon-btn like-btn" type="button" aria-label="点赞 RF-T1717">👍 <span>31</span></button>
+                  <button class="icon-btn fav-btn" type="button" aria-label="收藏 RF-T1717">☆ 收藏</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-cat="wide" data-keywords="sh1717射频 宽频 测试 评估 板卡">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=70" alt="sh1717射频宽频测试评估板" loading="lazy" width="800" height="500">
+            <div class="product-body">
+              <h3>RF-W1717 宽频测试评估板</h3>
+              <p>面向实验室与研发调试，支持多频点切换与参数记录，方便对比不同匹配网络下的链路表现。</p>
+              <div class="product-meta">
+                <span class="price">选型参考 · 测试用</span>
+                <div class="product-actions">
+                  <button class="icon-btn like-btn" type="button" aria-label="点赞 RF-W1717">👍 <span>14</span></button>
+                  <button class="icon-btn fav-btn" type="button" aria-label="收藏 RF-W1717">☆ 收藏</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-cat="short" data-keywords="sh1717射频 短距 接收 前端 模块">
+            <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=800&q=70" alt="sh1717射频短距接收前端模块" loading="lazy" width="800" height="500">
+            <div class="product-body">
+              <h3>RF-R1717 接收前端模块</h3>
+              <p>针对弱信号接收场景设计，配合低噪声放大与滤波网络，帮助提升近距离链路的数据完整性。</p>
+              <div class="product-meta">
+                <span class="price">选型参考 · 接收端</span>
+                <div class="product-actions">
+                  <button class="icon-btn like-btn" type="button" aria-label="点赞 RF-R1717">👍 <span>22</span></button>
+                  <button class="icon-btn fav-btn" type="button" aria-label="收藏 RF-R1717">☆ 收藏</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-cat="industrial" data-keywords="sh1717射频 工业 数传 模块 远距离">
+            <img src="https://images.unsplash.com/photo-1580795479225-c50ab8c3348d?auto=format&fit=crop&w=800&q=70" alt="sh1717射频工业数传模块" loading="lazy" width="800" height="500">
+            <div class="product-body">
+              <h3>RF-D1717 工业数传模块</h3>
+              <p>面向远程设备状态回传，兼顾链路距离与抗干扰能力，适用于厂区、仓储与户外监测点位。</p>
+              <div class="product-meta">
+                <span class="price">选型参考 · 远距离</span>
+                <div class="product-actions">
+                  <button class="icon-btn like-btn" type="button" aria-label="点赞 RF-D1717">👍 <span>19</span></button>
+                  <button class="icon-btn fav-btn" type="button" aria-label="收藏 RF-D1717">☆ 收藏</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="muted" id="resultHint" style="margin-top:1rem;font-size:.86rem">当前显示 6 个模块，可按标签或关键词进一步筛选。</p>
+      </div>
+    </section>
+
+    <section id="solutions">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="tag">应用场景</span>
+          <h2>sh1717射频在不同现场中的表现与关注点</h2>
+          <p>不同场景对射频链路的要求差异明显。sh1717射频围绕通信距离、抗干扰能力、功耗与维护便利性，整理了三类典型应用方向的实施要点。</p>
+        </div>
+        <div class="solutions">
+          <article class="solution">
+            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=70" alt="sh1717射频在工业通信场景中的应用" loading="lazy" width="800" height="450">
+            <div class="solution-body">
+              <h3>工业现场通信</h3>
+              <p>在电机、变频器密集的产线环境中，电磁噪声往往影响通信稳定性。sh1717射频建议从屏蔽结构、接地方式与滤波网络三方面同步优化，并通过驻波与频谱测试确认改进效果。</p>
+            </div>
+          </article>
+          <article class="solution">
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=70" alt="sh1717射频在物联网设备场景中的应用" loading="lazy" width="800" height="450">
+            <div class="solution-body">
+              <h3>物联网终端</h3>
+              <p>终端设备通常对功耗与体积敏感。sh1717射频模块在选型阶段会同时评估链路预算与休眠电流，协助工程师在续航、覆盖与成本之间找到平衡点。</p>
+            </div>
+          </article>
+          <article class="solution">
+            <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=70" alt="sh1717射频在实验室测试场景中的应用" loading="lazy" width="800" height="450">
+            <div class="solution-body">
+              <h3>实验室射频测试</h3>
+              <p>从暗室到台架测试，sh1717射频提供测试项清单与数据记录建议，帮助研发团队复现问题、对比方案，并为后续认证测试积累可靠的原始数据。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="news" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="tag">行业资讯</span>
+          <h2>射频技术动态与项目实践记录</h2>
+          <p>持续关注射频前端、模块集成与测试方法的变化，把工程现场的观察整理成可供参考的短文。</p>
+        </div>
+        <div class="news-grid">
+          <article class="news">
+            <time datetime="2026-12-10">2026-12-10</time>
+            <h3>高频段设备的匹配网络为何更考验布线</h3>
+            <p>随着频段升高，走线长度与过孔数量对射频性能的影响更加明显。sh1717射频在多个项目中观察到，缩短匹配路径、优化参考地连续性，往往比单纯更换器件更能改善链路一致性。</p>
+          </article>
+          <article class="news">
+            <time datetime="2026-11-26">2026-11-26</time>
+            <h3>物联网终端如何评估链路预算</h3>
+            <p>链路预算不只是发射功率与接收灵敏度的简单相减。天线效率、安装位置与环境衰减同样关键。结合现场实测数据做选型，可以减少批量部署后的覆盖盲区。</p>
+          </article>
+          <article class="news">
+            <time datetime="2026-11-08">2026-11-08</time>
+            <h3>射频测试记录规范化的三点建议</h3>
+            <p>测试条件的完整记录，包括温度、供电与线缆连接，是复现问题的前提。sh1717射频建议把测试项、仪器设置与原始数据统一归档，形成可追溯的工程资产。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="tag">常见问题</span>
+          <h2>sh1717射频选型与测试常见疑问</h2>
+          <p>点击问题即可展开查看解答。若仍有疑问，可通过页面底部的联系方式获取进一步支持。</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq" open>
+            <summary>sh1717射频模块如何选择合适的工作频段？</summary>
+            <div class="faq-body">选型前建议先确认设备所处环境与传输距离，再结合干扰源分布评估频段。sh1717射频会根据项目给出频段建议，并提示匹配网络与滤波器件的大致方向，帮助硬件工程师缩小范围。</div>
+          </details>
+          <details class="faq">
+            <summary>射频测试中最常出现的异常有哪些？</summary>
+            <div class="faq-body">常见问题包括驻波比偏高、接收灵敏度下降与频谱杂散超标。多数情况与匹配网络、接地方式或供电噪声有关。建议按模块输出、天线端与整机层面分段排查，逐项确认后再做调整。</div>
+          </details>
+          <details class="faq">
+            <summary>模块从样机到量产需要注意什么？</summary>
+            <div class="faq-body">量产阶段应关注器件一致性、焊接工艺与屏蔽装配。建议在小批量阶段增加抽检频次，记录关键参数漂移，并与供应商确认批次变更通知机制，降低整体返工风险。</div>
+          </details>
+          <details class="faq">
+            <summary>sh1717射频是否提供现场调试支持？</summary>
+            <div class="faq-body">可以。针对复杂电磁环境或长时间未解决的技术问题，sh1717射频可安排工程师参与远程或现场调试，协助定位链路瓶颈，并形成书面建议。</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="cta">
+          <div>
+            <h2>正在推进射频项目？让 sh1717射频加入你的评估流程</h2>
+            <p>告诉我们设备的应用场景、目标频段与当前遇到的难点，我们会整理一份可执行的选型与测试建议，帮助团队更快做出判断。</p>
+            <div class="hero-actions" style="margin-top:0">
+              <button class="btn btn-primary" id="openContact" type="button">提交项目需求</button>
+              <button class="btn btn-ghost" id="copyLink" type="button">复制本页链接</button>
+            </div>
+          </div>
+          <aside class="cta-panel">
+            <ul>
+              <li>射频前端与匹配网络评估</li>
+              <li>模块选型对比与参数核对</li>
+              <li>测试方案梳理与问题定位</li>
+              <li>样机验证与批量导入建议</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h3>sh1717射频</h3>
+          <p>专注射频前端方案、模块选型与测试应用支持，服务通信、工业与物联网设备研发团队。</p>
+        </div>
+        <div>
+          <h3>快速导航</h3>
+          <ul>
+            <li><a href="#advantage">核心优势</a></li>
+            <li><a href="#products">射频模块</a></li>
+            <li><a href="#solutions">应用场景</a></li>
+            <li><a href="#faq">常见问题</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>服务方向</h3>
+          <ul>
+            <li>射频前端匹配</li>
+            <li>模块选型评估</li>
+            <li>射频测试支持</li>
+            <li>批量导入保障</li>
+          </ul>
+        </div>
+        <div>
+          <h3>联系我们</h3>
+          <p>服务热线：400-1717-717<br>邮箱：support@sh1717rf.example<br>工作时间：周一至周六 9:00–18:00</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 sh1717射频 版权所有</span>
+        <span>射频模块与测试应用技术支持</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backTop" type="button" aria-label="回到页面顶部">↑</button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button class="modal-close" id="closeModal" type="button" aria-label="关闭弹窗">×</button>
+      <h3 id="modalTitle">提交项目需求</h3>
+      <p class="muted" style="font-size:.9rem">填写基本信息后，我们将根据你的射频应用场景整理选型与测试建议。</p>
+      <form id="contactForm">
+        <div class="form-field">
+          <label for="fname">称呼</label>
+          <input id="fname" name="name" type="text" placeholder="请输入您的称呼" required>
+        </div>
+        <div class="form-field">
+          <label for="fphone">联系方式</label>
+          <input id="fphone" name="phone" type="text" placeholder="手机号或邮箱" required>
+        </div>
+        <div class="form-field">
+          <label for="fscene">应用场景</label>
+          <select id="fscene" name="scene">
+            <option>工业现场通信</option>
+            <option>物联网终端</option>
+            <option>实验室射频测试</option>
+            <option>其他射频项目</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="fnote">需求说明</label>
+          <textarea id="fnote" name="note" placeholder="例如：目标频段、传输距离、当前遇到的问题"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%">提交需求</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var navToggle=document.getElementById('navToggle');
+      var siteNav=document.getElementById('siteNav');
+      navToggle.addEventListener('click',function(){
+        var open=siteNav.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded',open?'true':'false');
+      });
+      siteNav.addEventListener('click',function(e){
+        if(e.target.tagName==='A'){
+          siteNav.classList.remove('open');
+          navToggle.setAttribute('aria-expanded','false');
+        }
+      });
+
+      var progress=document.getElementById('progress');
+      var backTop=document.getElementById('backTop');
+      function onScroll(){
+        var h=document.documentElement;
+        var max=h.scrollHeight-h.clientHeight;
+        var p=max>0?(h.scrollTop||document.body.scrollTop)/max:0;
+        progress.style.width=(p*100)+'%';
+        if((h.scrollTop||document.body.scrollTop)>420){backTop.classList.add('show');}
+        else{backTop.classList.remove('show');}
+      }
+      window.addEventListener('scroll',onScroll,{passive:true});
+      onScroll();
+      backTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+      var toast=document.getElementById('toast');
+      var toastTimer=null;
+      function showToast(msg){
+        toast.textContent=msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+      }
+
+      // 筛选与搜索
+      var chips=document.querySelectorAll('.chip');
+      var cards=document.querySelectorAll('.product');
+      var searchInput=document.getElementById('searchInput');
+      var clearSearch=document.getElementById('clearSearch');
+      var resultHint=document.getElementById('resultHint');
+      var currentCat='all';
+      function applyFilter(){
+        var q=(searchInput.value||'').trim().toLowerCase();
+        var shown=0;
+        cards.forEach(function(card){
+          var catOk=currentCat==='all'||card.dataset.cat===currentCat;
+          var kw=(card.dataset.keywords||'').toLowerCase();
+          var text=(card.textContent||'').toLowerCase();
+          var qOk=!q||kw.indexOf(q)>-1||text.indexOf(q)>-1;
+          var ok=catOk&&qOk;
+          card.style.display=ok?'':'none';
+          if(ok)shown++;
+        });
+        var empty=document.getElementById('emptyTip');
+        if(shown===0){
+          if(!empty){
+            empty=document.createElement('div');
+            empty.id='emptyTip';
+            empty.className='empty';
+            empty.textContent='没有找到匹配的模块，请尝试更换关键词或切换标签。';
+            document.getElementById('productGrid').appendChild(empty);
+          }
+        }else if(empty){
+          empty.remove();
+        }
+        resultHint.textContent='当前显示 '+shown+' 个模块'+(q?'，关键词：'+searchInput.value.trim():'')+'。';
+      }
+      chips.forEach(function(chip){
+        chip.addEventListener('click',function(){
+          chips.forEach(function(c){c.classList.remove('active');});
+          chip.classList.add('active');
+          currentCat=chip.dataset.filter;
+          applyFilter();
+        });
+      });
+      searchInput.addEventListener('input',applyFilter);
+      clearSearch.addEventListener('click',function(){
+        searchInput.value='';
+        currentCat='all';
+        chips.forEach(function(c){c.classList.toggle('active',c.dataset.filter==='all');});
+        applyFilter();
+      });
+
+      // 点赞
+      document.querySelectorAll('.like-btn').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          var num=btn.querySelector('span');
+          var n=parseInt(num.textContent,10);
+          if(btn.classList.toggle('active')){
+            num.textContent=n+1;
+            showToast('已点赞，感谢你的关注');
+          }else{
+            num.textContent=n-1;
+            showToast('已取消点赞');
+          }
+        });
+      });
+
+      // 收藏
+      document.querySelectorAll('.fav-btn').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          if(btn.classList.toggle('active')){
+            btn.textContent='★ 已收藏';
+            showToast('已加入收藏');
+          }else{
+            btn.textContent='☆ 收藏';
+            showToast('已取消收藏');
+          }
+        });
+      });
+
+      // 复制链接
+      document.getElementById('copyLink').addEventListener('click',function(){
+        var url=window.location.href;
+        function done(){showToast('页面链接已复制到剪贴板');}
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(url).then(done).catch(function(){
+            fallbackCopy(url);done();
+          });
+        }else{
+          fallbackCopy(url);done();
+        }
+      });
+      function fallbackCopy(text){
+        var ta=document.createElement('textarea');
+        ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');}catch(e){}
+        document.body.removeChild(ta);
+      }
+
+      // 弹窗
+      var modal=document.getElementById('contactModal');
+      var openBtn=document.getElementById('openContact');
+      var closeBtn=document.getElementById('closeModal');
+      function openModal(){
+        modal.classList.add('open');
+        var first=modal.querySelector('input');
+        if(first)first.focus();
+      }
+      function closeModal(){modal.classList.remove('open');}
+      openBtn.addEventListener('click',openModal);
+      closeBtn.addEventListener('click',closeModal);
+      modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+      document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeModal();});
+
+      document.getElementById('contactForm').addEventListener('submit',function(e){
+        e.preventDefault();
+        closeModal();
+        this.reset();
+        showToast('需求已提交，sh1717射频将尽快与你联系');
+      });
+    })();
+  </script>
+</body>
+</html>
