@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网站免费高清素材软件_免版权高清图库下载工具_正版素材管理平台</title>
+<meta name="description" content="青禾素材云是专注网站免费高清素材软件的下载与管理平台，提供免版权高清图片、视频素材、字体图标在线检索与正版授权说明，助力品牌设计高效起步。">
+<meta name="keywords" content="网站免费高清素材软件,免版权高清图库,高清素材下载工具,正版素材管理平台">
+<meta name="author" content="青禾素材云">
+<meta property="og:title" content="青禾素材云_网站免费高清素材软件_免版权高清图库">
+<meta property="og:description" content="一站式网站免费高清素材软件，覆盖高清图片、视频、字体图标检索下载与正版授权管理。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f6b63'/><path d='M18 44V22h8v22zm12-12h8v12h-8z' fill='%23e9f5f2'/></svg>">
+<style>
+:root{
+  --brand:#0f6b63;
+  --brand-dark:#0a4f49;
+  --brand-soft:#dff0ed;
+  --accent:#e0723a;
+  --ink:#152123;
+  --muted:#5b6b6d;
+  --line:#d5e2e0;
+  --bg:#f4f8f7;
+  --card:#ffffff;
+  --radius:14px;
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h2{font-size:clamp(1.3rem,2.6vw,1.9rem)}
+h3{font-size:1.08rem}
+.container{width:92%;max-width:var(--maxw);margin:0 auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:8px;top:8px}
+
+/* 顶栏 */
+.topbar{background:var(--brand-dark);color:#dfeeeb;font-size:.85rem}
+.topbar .container{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;flex-wrap:wrap}
+.topbar strong{color:#fff}
+
+/* 头部 */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;color:var(--brand-dark);letter-spacing:.02em}
+.logo:hover{text-decoration:none}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#2fa394);display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:800}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;color:var(--brand-dark);
+  border-radius:10px;padding:.45rem .7rem;font-size:1rem;cursor:pointer;line-height:1;
+}
+.nav-toggle:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #9fd6cd;outline-offset:2px}
+.nav{display:flex;align-items:center;gap:.2rem;flex-wrap:wrap}
+.nav a{
+  padding:.45rem .7rem;border-radius:9px;color:var(--ink);font-size:.95rem;font-weight:500;
+  transition:background .2s,color .2s;
+}
+.nav a:hover{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.nav a.active{background:var(--brand);color:#fff}
+
+/* 首屏 */
+.hero{
+  background:linear-gradient(150deg,#0f6b63 0%,#158a80 55%,#2aa79b 100%);
+  color:#f2fbf9;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:60vw;height:60vw;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.18),transparent 60%);
+  border-radius:50%;pointer-events:none;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;
+  padding:clamp(2.2rem,5vw,4rem) 0;position:relative;z-index:1;
+}
+.hero h1{font-size:clamp(1.6rem,4vw,2.5rem);margin-bottom:.5rem}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.1rem);color:#d8f0ec;max-width:34em}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.btn{
+  display:inline-block;border-radius:11px;padding:.7rem 1.3rem;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:#fff;color:var(--brand-dark)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.18);text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);text-decoration:none}
+.hero-stats{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:1.8rem;padding:0;list-style:none}
+.hero-stats li{font-size:.9rem;color:#d3ece8}
+.hero-stats b{display:block;font-size:1.5rem;color:#fff;line-height:1.2}
+.hero-visual{
+  border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 24px 48px rgba(6,48,44,.35);
+}
+.hero-visual img{aspect-ratio:4/3;object-fit:cover}
+
+/* 通用区块 */
+section{padding:clamp(2.2rem,5vw,3.8rem) 0}
+.sec-head{max-width:46em;margin-bottom:1.6rem}
+.sec-head p{color:var(--muted);margin:0}
+.sec-alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* 搜索筛选 */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.3rem;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.8rem;
+}
+.filter-bar input[type=search]{
+  flex:1 1 220px;min-width:0;padding:.55rem .8rem;border:1px solid var(--line);
+  border-radius:10px;font-size:.95rem;color:var(--ink);background:#fbfdfd;
+}
+.tags{display:flex;gap:.45rem;flex-wrap:wrap}
+.tag{
+  border:1px solid var(--line);background:#fbfdfd;color:var(--muted);border-radius:999px;
+  padding:.3rem .85rem;font-size:.85rem;cursor:pointer;transition:all .18s;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand-dark)}
+.tag[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.filter-note{font-size:.85rem;color:var(--muted);margin:0 0 1rem}
+.empty-note{display:none;padding:1.2rem;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.1rem}
+.grid-cards{grid-template-columns:repeat(auto-fill,minmax(255px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(15,107,99,.14);border-color:#a9d5cf}
+.card-media{position:relative;background:var(--brand-soft)}
+.card-media img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.badge{
+  position:absolute;top:.6rem;left:.6rem;background:rgba(10,79,73,.88);color:#fff;
+  font-size:.75rem;padding:.18rem .55rem;border-radius:999px;letter-spacing:.02em;
+}
+.card-body{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.card-body h3{margin:0;font-size:1rem}
+.card-body p{margin:0;font-size:.88rem;color:var(--muted)}
+.card-meta{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--muted);margin-top:auto;padding-top:.4rem}
+.rate{color:var(--accent);font-weight:700}
+
+/* 功能列表 */
+.feature-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.feature{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;
+  border-left:4px solid var(--brand);transition:box-shadow .2s,transform .2s;
+}
+.feature:hover{box-shadow:0 12px 26px rgba(15,107,99,.12);transform:translateY(-3px)}
+.feature h3{color:var(--brand-dark);margin-bottom:.35rem}
+.feature p{font-size:.9rem;color:var(--muted);margin:0}
+
+/* 授权说明 */
+.license{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.license-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem}
+.license-item h3{font-size:1rem;color:var(--brand-dark)}
+.license-item ul{margin:.4rem 0 0;padding-left:1.1rem;font-size:.88rem;color:var(--muted)}
+.license-item li{margin:.25rem 0}
+
+/* 资讯 */
+.news-list{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.news{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem}
+.news time{font-size:.8rem;color:var(--accent);font-weight:600}
+.news h3{font-size:1rem;margin:.3rem 0 .4rem}
+.news p{font-size:.88rem;color:var(--muted);margin:0}
+
+/* FAQ */
+.faq{max-width:60em}
+details.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;
+  padding:.2rem 1rem;transition:border-color .2s;
+}
+details.faq-item[open]{border-color:var(--brand)}
+details.faq-item summary{
+  cursor:pointer;padding:.75rem 0;font-weight:600;color:var(--brand-dark);list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+details.faq-item summary::-webkit-details-marker{display:none}
+details.faq-item summary::after{content:"+";font-size:1.2rem;color:var(--brand);transition:transform .2s}
+details.faq-item[open] summary::after{content:"–"}
+details.faq-item p{font-size:.9rem;color:var(--muted);margin:0 0 .9rem}
+
+/* 互动区 */
+.action-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem}
+.chip-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+  padding:.45rem 1rem;font-size:.88rem;cursor:pointer;display:inline-flex;gap:.4rem;align-items:center;
+  transition:all .18s;
+}
+.chip-btn:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-soft)}
+.chip-btn.active{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark);font-weight:600}
+.chip-btn.liked{background:#fdece3;border-color:var(--accent);color:#a8451b}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--brand-dark);color:#fff;padding:.65rem 1.2rem;border-radius:10px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 回到顶部 */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand-dark);font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 18px rgba(15,107,99,.18);opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+/* 页脚 */
+.site-footer{background:#0b302d;color:#c7ddd9;padding:2.4rem 0 1.4rem;font-size:.9rem}
+.footer-grid{display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.site-footer h3{color:#fff;font-size:.98rem;margin-bottom:.6rem}
+.site-footer a{color:#c7ddd9}
+.site-footer a:hover{color:#fff}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin:.3rem 0}
+.copyright{border-top:1px solid rgba(255,255,255,.15);margin-top:1.6rem;padding-top:1rem;font-size:.82rem;color:#9dbdb8;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.6rem}
+  .hero-visual{order:-1}
+  .hero-visual img{aspect-ratio:16/9}
+}
+@media (max-width:768px){
+  body{font-size:15.5px}
+  .nav-toggle{display:inline-block}
+  .nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;padding:.4rem .8rem .8rem;
+    box-shadow:0 12px 24px rgba(15,107,99,.12);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.65rem .8rem}
+  .hero-stats{gap:1.1rem}
+  .site-header{position:sticky}
+  .topbar .container{font-size:.78rem}
+}
+@media (max-width:480px){
+  .grid-cards{grid-template-columns:1fr}
+  .filter-bar{padding:.6rem}
+  .hero-cta .btn{flex:1 1 100%;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"青禾素材云",
+  "alternateName":"网站免费高清素材软件",
+  "description":"专注网站免费高清素材软件的下载与管理平台，提供免版权高清图片、视频素材与字体图标检索下载及正版授权说明。",
+  "url":"https://www.qingheyun.cc/",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"青禾素材云",
+    "url":"https://www.qingheyun.cc/"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.qingheyun.cc/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="topbar">
+  <div class="container">
+    <span>正版授权可追溯 · 高清素材每日上新</span>
+    <span>更新于 <strong>2026年12月24日</strong></span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top" aria-label="青禾素材云，网站免费高清素材软件">
+      <span class="logo-mark" aria-hidden="true">青</span>
+      <span>青禾素材云</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#hero" class="active">首页</a>
+      <a href="#library">素材库</a>
+      <a href="#features">软件功能</a>
+      <a href="#license">授权说明</a>
+      <a href="#news">行业资讯</a>
+      <a href="#faq">常见问题</a>
+      <a href="#footer">联系我们</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="hero">
+    <div class="container hero-inner">
+      <div>
+        <h1>网站免费高清素材软件，一站式素材下载与管理</h1>
+        <p class="lead">青禾素材云是面向设计团队与中小网站的免费高清素材软件，聚合免版权高清图片、短视频、矢量图标与商用字体，支持在线检索、批量下载与授权留痕，让品牌内容生产效率与合规性同步提升。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#library">浏览高清素材库</a>
+          <a class="btn btn-ghost" href="#features">了解软件功能</a>
+        </div>
+        <ul class="hero-stats">
+          <li><b>38 万+</b>精选高清素材条目</li>
+          <li><b>4K</b>高清图片与视频规格</li>
+          <li><b>12 类</b>热门设计场景标签</li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=70" width="1000" height="750" alt="设计师使用网站免费高清素材软件检索高清图片素材" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <section id="library" class="sec-alt">
+    <div class="container">
+      <div class="sec-head">
+        <h2>高清素材库：按场景检索，一键获取免版权资源</h2>
+        <p>输入关键词或点击标签即可在前端实时筛选，所有素材均标注分辨率、格式与授权范围，适合官网页头大图、产品展示、社媒配图与活动页使用。</p>
+      </div>
+
+      <div class="filter-bar" role="search">
+        <label class="skip" for="searchInput">搜索素材</label>
+        <input type="search" id="searchInput" placeholder="输入关键词，如：办公、城市、数据、自然" autocomplete="off">
+        <div class="tags" id="tagGroup" role="group" aria-label="素材标签筛选">
+          <button class="tag" data-tag="全部" aria-pressed="true">全部</button>
+          <button class="tag" data-tag="商务" aria-pressed="false">商务</button>
+          <button class="tag" data-tag="城市" aria-pressed="false">城市</button>
+          <button class="tag" data-tag="自然" aria-pressed="false">自然</button>
+          <button class="tag" data-tag="科技" aria-pressed="false">科技</button>
+        </div>
+      </div>
+      <p class="filter-note" id="filterNote">当前展示全部素材，共 8 组推荐。</p>
+
+      <div class="grid grid-cards" id="cardGrid">
+        <article class="card" data-tag="商务" data-title="商务会议 办公 协作">
+          <div class="card-media">
+            <span class="badge">4K 高清</span>
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="商务会议场景高清图片素材，适合官网首页横幅" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>商务会议 · 官网横幅</h3>
+            <p>真实办公场景，构图留白充足，可直接用于首屏大图与宣传长图。</p>
+            <div class="card-meta"><span>JPG / 3840×2160</span><span class="rate">★ 4.8</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="城市" data-title="城市 天际线 夜景">
+          <div class="card-media">
+            <span class="badge">免版权</span>
+            <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="城市天际线夜景高清素材，适合网站背景与城市主题专题页" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>城市天际线 · 夜色</h3>
+            <p>高动态范围夜景，暗部细节保留完整，压缩后页面加载依然轻快。</p>
+            <div class="card-meta"><span>JPG / 4096×2731</span><span class="rate">★ 4.9</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="自然" data-title="自然 山野 湖泊">
+          <div class="card-media">
+            <span class="badge">可商用</span>
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="山野湖泊自然风光高清图片素材，适合品牌网站视觉呈现" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>山野湖泊 · 品牌视觉</h3>
+            <p>自然光线柔和，色调干净，适合健康、文旅与生活方式类品牌官网。</p>
+            <div class="card-meta"><span>JPG / 3600×2400</span><span class="rate">★ 4.7</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="科技" data-title="科技 数据 数字">
+          <div class="card-media">
+            <span class="badge">4K 高清</span>
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="科技数据网络概念高清素材，用于数字产品官网与解决方案页" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>数据网络 · 科技概念</h3>
+            <p>深色背景与光影层次分明，适配科技类产品官网与演示文稿封面。</p>
+            <div class="card-meta"><span>JPG / 3840×2560</span><span class="rate">★ 4.8</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="商务" data-title="团队 办公 白板">
+          <div class="card-media">
+            <span class="badge">免版权</span>
+            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="团队在白板前讨论方案的高清图片素材，适用于企业介绍页面" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>团队协作 · 白板讨论</h3>
+            <p>人物姿态自然，人物与留白比例合理，可叠加标题文字不遮挡主体。</p>
+            <div class="card-meta"><span>JPG / 3600×2400</span><span class="rate">★ 4.6</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="城市" data-title="城市 街道 建筑">
+          <div class="card-media">
+            <span class="badge">可商用</span>
+            <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="城市街道建筑高清图片素材，适合本地服务与园区类网站使用" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>城市街道 · 建筑肌理</h3>
+            <p>透视引导线清晰，适合作为图文混排中的配图与内容封面。</p>
+            <div class="card-meta"><span>JPG / 4000×2667</span><span class="rate">★ 4.5</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="自然" data-title="自然 森林 光线">
+          <div class="card-media">
+            <span class="badge">免版权</span>
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="森林光线的自然高清素材，可用于环保主题与生活方式品牌页面" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>森林光线 · 环保主题</h3>
+            <p>光束层次丰富，绿色调沉稳，与环保、可持续类品牌调性契合。</p>
+            <div class="card-meta"><span>JPG / 3840×2560</span><span class="rate">★ 4.7</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="科技" data-title="科技 屏幕 设备">
+          <div class="card-media">
+            <span class="badge">4K 高清</span>
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=70" width="800" height="500" alt="电子设备屏幕与电路的高清科技素材，适合硬件产品官网使用" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>屏幕设备 · 硬件细节</h3>
+            <p>微距拍摄质感突出，便于展示产品工艺，也适合技术文档插图。</p>
+            <div class="card-meta"><span>JPG / 3840×2560</span><span class="rate">★ 4.8</span></div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty-note" id="emptyNote">没有找到匹配的素材，请更换关键词或切换标签，也可以尝试“办公”“城市”“自然”“科技”等常用词。</p>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <div class="sec-head">
+        <h2>软件功能：从检索到下载，一条链路完成</h2>
+        <p>青禾素材云把素材获取、格式转换与授权记录放在同一套工作流里，减少在多个网站之间来回跳转的时间成本。</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <h3>智能关键词检索</h3>
+          <p>输入中文关键词即可匹配标签、场景与色彩相近的素材，检索结果支持按分辨率与格式二次过滤，适合快速定位可用的高清图片。</p>
+        </div>
+        <div class="feature">
+          <h3>批量下载与格式转换</h3>
+          <p>支持 JPG、PNG、WebP、SVG 等常用格式批量导出，自动生成适配网页的压缩版本，兼顾画质与加载速度。</p>
+        </div>
+        <div class="feature">
+          <h3>授权记录与合规留痕</h3>
+          <p>每次下载都会生成授权编号与使用范围记录，可导出清单，便于品牌方在内容审核与对外合作中快速核查。</p>
+        </div>
+        <div class="feature">
+          <h3>团队素材库协同</h3>
+          <p>成员可将素材收藏至共享文件夹，标注适用栏目与尺寸建议，避免重复下载和版本混乱，提高协作一致性。</p>
+        </div>
+        <div class="feature">
+          <h3>高清预览与色彩校准</h3>
+          <p>提供 sRGB 与常用印刷色彩空间预览，上传前即可判断图片在网页与物料上的实际呈现效果。</p>
+        </div>
+        <div class="feature">
+          <h3>轻量前端资源包</h3>
+          <p>素材导出时自动生成 srcset 与懒加载建议代码，直接粘贴到页面即可使用，降低站点性能优化门槛。</p>
+        </div>
+      </div>
+
+      <div class="action-bar" aria-label="互动操作">
+        <button class="chip-btn" id="likeBtn" aria-pressed="false"><span aria-hidden="true">♡</span> 点赞 <span id="likeCount">1286</span></button>
+        <button class="chip-btn" id="favBtn" aria-pressed="false"><span aria-hidden="true">☆</span> 收藏素材库</button>
+        <button class="chip-btn" id="shareBtn"><span aria-hidden="true">↗</span> 分享本页</button>
+        <button class="chip-btn" id="copyBtn"><span aria-hidden="true">⧉</span> 复制链接</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="license" class="sec-alt">
+    <div class="container">
+      <div class="sec-head">
+        <h2>授权说明：免费不等于无限制，边界写清楚</h2>
+        <p>作为面向网站建设的免费高清素材软件，我们把授权范围拆成可读的条目，帮助使用者判断每一张图、每一段视频能否用于商业场景。</p>
+      </div>
+      <div class="license">
+        <div class="license-item">
+          <h3>允许的使用方式</h3>
+          <ul>
+            <li>企业官网、专题页与活动页配图</li>
+            <li>社交媒体图文与短视频封面</li>
+            <li>演示文稿、内部宣传物料</li>
+            <li>电商详情页的辅助说明图</li>
+          </ul>
+        </div>
+        <div class="license-item">
+          <h3>需要额外授权的情形</h3>
+          <ul>
+            <li>将素材作为独立商品转售</li>
+            <li>注册为商标或品牌标识</li>
+            <li>用于户外大型广告投放</li>
+            <li>人物肖像相关的敏感商业推广</li>
+          </ul>
+        </div>
+        <div class="license-item">
+          <h3>使用建议</h3>
+          <ul>
+            <li>下载时保留授权编号与时间</li>
+            <li>人物素材避免暗示代言关系</li>
+            <li>二次编辑后仍需遵守原始条款</li>
+            <li>跨团队使用前先导出授权清单</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="container">
+      <div class="sec-head">
+        <h2>行业资讯与使用解析</h2>
+        <p>围绕高清素材获取、网页性能与版权合规，整理近期值得关注的实践方向，帮助内容团队少走弯路。</p>
+      </div>
+      <div class="news-list">
+        <article class="news">
+          <time datetime="2026-12-18">2026-12-18</time>
+          <h3>高清图片如何兼顾画质与首屏速度</h3>
+          <p>将 4K 素材按使用场景导出为多尺寸版本，配合 srcset 与懒加载，可以在保持清晰度的同时明显降低首屏传输体积。素材软件中内置的压缩参数建议能减少反复试错。</p>
+        </article>
+        <article class="news">
+          <time datetime="2026-12-10">2026-12-10</time>
+          <h3>免版权素材的合规自查清单</h3>
+          <p>发布前确认授权类型、人物肖像条款与二次分发限制三项，并保留下载记录。对于长期运营的官方网站，素材授权留痕是降低后续风险最有效的做法。</p>
+        </article>
+        <article class="news">
+          <time datetime="2026-12-02">2026-12-02</time>
+          <h3>品牌视觉一致性的素材标签管理</h3>
+          <p>按色系、场景与尺寸为素材打上统一标签，团队在调用时能快速找到风格相近的图片，减少同一页面里视觉割裂的情况，也让批量更新内容更轻松。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="sec-alt">
+    <div class="container">
+      <div class="sec-head">
+        <h2>常见问题</h2>
+        <p>关于网站免费高清素材软件的下载、授权与使用方式，这里集中回答最常被问到的问题。</p>
+      </div>
+      <div class="faq">
+        <details class="faq-item" open>
+          <summary>素材下载后可以直接用于企业官网吗？</summary>
+          <p>可以。平台内标注为免版权或可商用的高清素材，通常允许用于企业官网的横幅、配图与内容页展示，但请避免将素材作为商品本身出售或注册为商标。</p>
+        </details>
+        <details class="faq-item">
+          <summary>为什么同一张图片会有多个尺寸版本？</summary>
+          <p>不同尺寸对应不同使用位置。首屏大图建议使用较大尺寸，列表卡片与正文配图使用压缩版本，有助于控制页面总体积，提高移动端的打开速度。</p>
+        </details>
+        <details class="faq-item">
+          <summary>免费素材是否包含视频和矢量图标？</summary>
+          <p>是。平台除高清图片外，还收录短视频片段、SVG 图标与基础矢量图形，下载后可查看对应的格式说明与建议使用场景。</p>
+        </details>
+        <details class="faq-item">
+          <summary>可以多人同时使用同一个素材库账号吗？</summary>
+          <p>支持团队成员共同访问。建议按角色分配权限，并将常用素材加入共享文件夹，配合授权记录导出功能，方便统一管理使用情况。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>青禾素材云</h3>
+        <p>专注网站免费高清素材软件的下载与管理平台，提供免版权高清图片、视频、字体图标检索下载服务，让品牌内容生产更高效、更合规。</p>
+      </div>
+      <div>
+        <h3>快捷导航</h3>
+        <ul>
+          <li><a href="#library">高清素材库</a></li>
+          <li><a href="#features">软件功能</a></li>
+          <li><a href="#license">授权说明</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>热门搜索</h3>
+        <ul>
+          <li><a href="#library">免版权高清图库</a></li>
+          <li><a href="#library">高清素材下载工具</a></li>
+          <li><a href="#library">正版素材管理平台</a></li>
+          <li><a href="#license">商用授权说明</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul>
+          <li>邮箱：service@qingheyun.cc</li>
+          <li>工作时间：周一至周五 9:00–18:00</li>
+          <li>地址：青禾素材云内容运营中心</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 青禾素材云 · 网站免费高清素材软件 · 内容仅供学习交流</span>
+      <span>页面关键词：网站免费高清素材软件 | 免版权高清图库</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+    if(e.target.tagName === 'A'){
+      document.querySelectorAll('.nav a').forEach(function(a){a.classList.remove('active');});
+      e.target.classList.add('active');
+    }
+  });
+
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 搜索与标签筛选 */
+  var searchInput = document.getElementById('searchInput');
+  var tagButtons = document.querySelectorAll('#tagGroup .tag');
+  var cards = document.querySelectorAll('#cardGrid .card');
+  var filterNote = document.getElementById('filterNote');
+  var emptyNote = document.getElementById('emptyNote');
+  var currentTag = '全部';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tagOK = (currentTag === '全部') || (card.dataset.tag === currentTag);
+      var text = (card.dataset.title + ' ' + card.textContent).toLowerCase();
+      var keyOK = !q || text.indexOf(q) > -1;
+      var show = tagOK && keyOK;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    filterNote.textContent = '当前筛选：' + currentTag + (q ? ' · 关键词“' + searchInput.value.trim() + '”' : '') + '，共 ' + visible + ' 组素材。';
+    emptyNote.style.display = visible === 0 ? 'block' : 'none';
+  }
+  searchInput.addEventListener('input', applyFilter);
+  tagButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tagButtons.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      currentTag = btn.dataset.tag;
+      applyFilter();
+    });
+  });
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    var n = parseInt(likeCount.textContent, 10);
+    likeCount.textContent = liked ? n + 1 : n - 1;
+    likeBtn.classList.toggle('liked', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    likeBtn.firstElementChild.textContent = liked ? '♥' : '♡';
+    showToast(liked ? '已点赞，感谢支持' : '已取消点赞');
+  });
+
+  /* 收藏 */
+  var favBtn = document.getElementById('favBtn');
+  var faved = false;
+  favBtn.addEventListener('click', function(){
+    faved = !faved;
+    favBtn.classList.toggle('active', faved);
+    favBtn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+    favBtn.firstElementChild.textContent = faved ? '★' : '☆';
+    favBtn.lastChild.textContent = faved ? ' 已收藏素材库' : ' 收藏素材库';
+    showToast(faved ? '已加入收藏，可随时回来查看' : '已取消收藏');
+  });
+
+  /* 分享 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title: document.title, url: location.href}).catch(function(){});
+    }else{
+      showToast('可复制地址后分享给同事：' + location.href);
+    }
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('链接已复制到剪贴板'); }, function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    }else{
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+      catch(err){ showToast('复制失败，请手动复制链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 400);
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
